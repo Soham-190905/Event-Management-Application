@@ -1,0 +1,180 @@
+Group Assignment - Event Management Portal
+Timeline: 1 Week( Deadline - 4th Jan 2027)
+The objective of this assignment is to simulate a real-world software development environment, where you will collectively take ownership of requirement analysis, architecture, development, testing, code reviews, integration, and delivery.
+1. Functional Requirements and Acceptance Criteria
+FR-01: Event Dashboard
+Display total, upcoming, completed, and cancelled events.
+Display total participant registrations.
+Visualize registration statistics using charts.
+Display upcoming events.
+Acceptance Criteria:
+Dashboard statistics must be calculated from actual application data, not hardcoded values.
+Statistics and charts must reflect changes in events and registrations.
+Upcoming events must be displayed in chronological order.
+Appropriate loading, error, and empty states must be handled.
+FR-02: Event Listing and Discovery
+Display available events.
+Implement search, filtering, sorting, and pagination.
+Provide navigation to an event details page.
+Acceptance Criteria:
+Search must be case-insensitive and implement debouncing.
+Multiple filters must work simultaneously.
+Sorting must support ascending and descending order.
+Pagination must work correctly with search and filters.
+Users must be able to clear applied filters.
+An appropriate empty state must be displayed when no results match.
+FR-03: Event Management
+Create, view, edit, delete, and cancel events.
+Capture event name, description, category, venue, start date, end date, capacity, and status.
+Acceptance Criteria:
+Mandatory fields must be validated.
+End date cannot precede the start date.
+Event capacity must be a positive integer.
+Capacity cannot be reduced below the active registration count.
+Existing information must be prepopulated when editing.
+Deletion and cancellation must require confirmation.
+Events with active registrations cannot be deleted but can be cancelled.
+Changes must persist after refreshing the application.
+Appropriate success and error messages must be displayed.
+FR-04: Participant Registration
+Implement a multi-step event registration form.
+Capture participant information.
+Provide a review and confirmation screen before submission.
+Acceptance Criteria:
+Each step must validate its required fields before proceeding.
+Previously entered information must be preserved when navigating between steps.
+Email and contact number formats must be validated.
+Duplicate registrations for the same event must be prevented.
+Registration must not be allowed for completed, cancelled, or fully booked events.
+Available capacity must be updated after successful registration.
+Multiple submissions must be prevented while a request is in progress.
+A confirmation message must be displayed after successful registration.
+FR-05: Registration Management
+Display registered participants for each event.
+Support search, sorting, and pagination.
+Allow organizers to cancel registrations.
+Export registration details as CSV.
+Acceptance Criteria:
+Only participants associated with the selected event must be displayed.
+Search, sorting, and pagination must function correctly.
+Cancellation must require confirmation.
+Cancelling a registration must update the available event capacity.
+Active and cancelled registrations must be distinguishable.
+Exported CSV must contain accurate participant information.
+FR-06: Role-Based Access
+Support two roles: Organizer and Participant.
+Implement simulated login and logout.
+Provide role-specific navigation and functionality.
+Acceptance Criteria:
+Organizers must be able to manage events and registrations.
+Participants must be able to browse events and register.
+Participants must not be able to access organizer-only screens, including through direct URLs.
+Unauthenticated users must be redirected to the login page when accessing protected routes.
+Session information must persist after refreshing the application.
+Logging out must clear the session.
+Simulated authentication is sufficient for this assignment. Production-grade authentication is not mandatory.
+2. Technical Requirements
+React and TypeScript with strict mode enabled.
+React Router.
+Appropriate shared state management.
+Mock REST API with persistent data storage.
+Asynchronous API integration.
+Reusable components and custom hooks.
+Centralized API services and error handling.
+Structured form validation.
+Responsive UI across desktop, tablet, and mobile.
+Accessible forms and interactive elements.
+Environment-based configuration.
+Application-level error boundary.
+Unit and component testing.
+You are expected to research and justify your technology and library choices.
+ 
+3. Mandatory Engineering Practices
+Maintain a shared Git repository.
+Follow a feature-based branching strategy.
+Avoid direct commits to the main branch.
+Follow a consistent commit message convention.
+Configure ESLint and Prettier.
+Implement pre-commit hooks for staged-file linting and formatting checks.
+Raise pull requests for individual contributions.
+Ensure at least one peer review and approval before merging.
+Configure a CI pipeline for linting, type checking, automated tests, and production build validation.
+Maintain proper task tracking and ownership.
+Document important technical and architectural decisions.
+Every team member is expected to participate in both development and code reviews.
+ 
+For reference, you can go through the following blog to understand the purpose of pre-commit hooks:
+Before You Add Another Git Hook, Check Your Git History
+[🚀Before You Add Another Git Hook, Check Your Git History](https://dev.to/sanket00123/before-you-add-another-git-hook-check-your-git-history-1glc)
+ 
+4. Testing Expectations
+Automated tests should cover critical application behavior, including:
+Event form validation.
+Search and filtering.
+Participant registration validation.
+Duplicate registration prevention.
+Event capacity restrictions.
+Registration cancellation.
+Protected routes.
+API failure handling.
+Focus on meaningful tests rather than simply achieving a higher code coverage percentage.
+ 
+5. Planning and Team Collaboration
+Before starting development, connect as a team and prepare:
+Requirement understanding and clarification questions.
+Proposed application architecture.
+Technology and library choices.
+Initial wireframes and common UI design.
+API contracts and data models.
+Task breakdown and individual responsibilities.
+Development, testing, and integration plan for the week.
+Share your proposed plan for review before proceeding with implementation.
+Continue sharing individual daily progress updates covering completed work, planned activities, and challenges.
+ 
+6. Suggested Timeline
+Day 1: Requirement analysis, architecture, planning, and responsibility distribution.
+Day 2: Project setup, Git workflow, pre-commit hooks, CI configuration, and API contracts.
+Days 3–5: Feature development, automated testing, peer reviews, and integration.
+Day 6: End-to-end verification, defect resolution, UI refinements, and documentation.
+Day 7: Final verification, deployment if feasible, demo recording, and submission.
+You can adjust the internal milestones as a team, provided the final application is delivered within one week.
+ 
+7. Final Deliverables
+Once the assignment is completed, share the following:
+Completed and integrated working application.
+Git repository link with complete source code and contribution history.
+Recorded application demo covering all major functionalities.
+Deployed application link, if deployed.
+User guide explaining how to navigate and use the application.
+README containing project setup instructions, architecture overview, technology choices, and instructions to run the application locally.
+Test execution results and CI pipeline status.
+Summary of individual contributions and responsibilities.
+Known limitations or pending items, if any.
+The recorded demo should cover the end-to-end application flow(provided recording must not exceed beyond 10-15mins), key technical decisions, engineering practices implemented, and individual contributions. Every team member should participate in the demonstration.
+ 
+8. Definition of Done
+The assignment will be considered complete when:
+All mandatory functional requirements and acceptance criteria are satisfied.
+All individually developed features are integrated into a single working application.
+No unresolved critical functional defects remain.
+Linting, type checking, automated tests, and production build checks pass.
+Code reviews are completed.
+Documentation and final deliverables are submitted.
+Every team member can explain and demonstrate their contribution.
+9. Evaluation Criteria (Out of 10)
+Functional requirements and acceptance criteria: 2.5
+React, TypeScript, and architecture: 1.5
+Individual contribution and ownership: 1.5
+Git, code reviews, and CI practices: 1
+Testing and code quality: 1
+Teamwork and collaboration: 1
+UI/UX quality: 0.5
+Demo and technical understanding: 1
+10. Optional Stretch Goals
+Once the mandatory requirements are completed, you may explore:
+Dark and light themes.
+Event calendar view.
+Optimistic UI updates.
+End-to-end testing using Playwright.
+Docker-based application setup.
+Performance optimization and lazy loading.

@@ -1,0 +1,19 @@
+# Two uses, see docs/dev-setup.md: checking emails in Mailpit on one laptop,
+# and SQL Server for a laptop where the installed one does not work.
+#   docker compose -f docker-compose.dev.yml up -d            both
+#   docker compose -f docker-compose.dev.yml up -d mssql      only SQL Server
+# All ports are reachable from this laptop only, so the default password is a throwaway value.
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2025-CU9-ubuntu-24.04
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-Local_only_1}
+    ports: ["127.0.0.1:1433:1433"]
+    volumes: ["mssql-data:/var/opt/mssql"]
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+volumes:
+  mssql-data:
