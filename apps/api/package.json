@@ -1,0 +1,12 @@
+{
+  "name": "@event-portal/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@event-portal/shared": "0.0.0"
+  }
+}
