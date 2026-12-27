@@ -12,6 +12,10 @@ export function isDeadlock(err: unknown): boolean {
   );
 }
 
+export function isUniqueViolation(err: unknown): boolean {
+  return err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002';
+}
+
 let afterCommit: () => void = () => {};
 
 /** The server registers the outbox worker here. Tests start no worker, so nothing happens there. */

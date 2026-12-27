@@ -2,7 +2,7 @@ import { DEFAULT_MESSAGES, type ApiErrorBody } from '@event-portal/shared';
 import type { ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
 import { Prisma } from '../generated/prisma/client';
-import { isDeadlock } from '../lib/transaction';
+import { isDeadlock, isUniqueViolation } from '../lib/transaction';
 import { AppError } from './AppError';
 
 /** Errors from express.json() carry a type such as "entity.parse.failed". */
@@ -30,7 +30,7 @@ function toAppError(err: unknown): AppError {
   }
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === 'P2025') return new AppError('NOT_FOUND', { cause: err });
-    if (err.code === 'P2002' || isDeadlock(err)) return new AppError('CONFLICT', { cause: err });
+    if (isUniqueViolation(err) || isDeadlock(err)) return new AppError('CONFLICT', { cause: err });
   }
   return new AppError('INTERNAL_ERROR', { cause: err });
 }
