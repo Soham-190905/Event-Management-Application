@@ -28,7 +28,9 @@
     "lint": "eslint .",
     "typecheck": "npm run typecheck --workspaces",
     "prepare": "husky",
-    "test:shared": "npm run test -w packages/shared"
+    "test:shared": "npm run test -w packages/shared",
+    "test:api": "npm run test -w apps/api",
+    "build": "npm run build --workspaces --if-present"
   },
   "lint-staged": {
     "*.{js,ts,tsx}": [
