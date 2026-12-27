@@ -2,15 +2,55 @@
   "name": "event-portal",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/shared"
+  ],
   "packageManager": "npm@11.21.3",
-  "engines": { "node": "24.24.0", "npm": "11.21.3" },
+  "engines": {
+    "node": "24.24.0",
+    "npm": "11.21.3"
+  },
   "devEngines": {
-    "runtime": { "name": "node", "version": "24.24.0", "onFail": "error" },
-    "packageManager": { "name": "npm", "version": "11.21.3", "onFail": "error" }
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "11.21.3",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,yml,yaml,css,html}": "prettier --write"
   },
   "allowScripts": {
     "prisma@7.10.1": true,
     "@prisma/engines@7.10.1": true,
     "esbuild": false
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
   }
 }

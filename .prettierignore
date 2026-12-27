@@ -1,0 +1,3 @@
+# Tables in the documents are formatted by hand.
+*.md
+package-lock.json
