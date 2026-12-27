@@ -27,7 +27,8 @@
   "scripts": {
     "lint": "eslint .",
     "typecheck": "npm run typecheck --workspaces",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:shared": "npm run test -w packages/shared"
   },
   "lint-staged": {
     "*.{js,ts,tsx}": [
@@ -51,6 +52,8 @@
     "lint-staged": "17.7.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
   }
 }
