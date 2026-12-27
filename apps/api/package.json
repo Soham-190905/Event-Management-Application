@@ -4,9 +4,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "db:migrate": "prisma migrate dev && prisma generate",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:reset": "prisma generate && prisma migrate reset --force && npm run db:seed",
+    "db:check": "tsx prisma/checkCounters.ts",
+    "db:studio": "prisma studio"
   },
   "dependencies": {
-    "@event-portal/shared": "0.0.0"
+    "@event-portal/shared": "0.0.0",
+    "@prisma/adapter-mssql": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "dotenv": "18.0.10",
+    "prisma": "7.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "tsx": "4.23.16"
   }
 }
