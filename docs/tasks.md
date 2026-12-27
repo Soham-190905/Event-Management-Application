@@ -4,13 +4,78 @@ The plan for the week: 56 tasks, split by owner. `SPEC.md` says **what** to buil
 
 - **Status isn't kept here.** It lives on the GitHub Projects board: one issue per task, with the task ID in the title.
 - **A task isn't in this file? Then we don't build it.** To add or change one, open a PR for this file. M1 and the affected owner review it.
-- One task = one branch from `dev` = one small PR into `dev`. Branch name: `feature/M4-03-register-api`.
+- One task = one or more small PRs into `dev`, each from its own branch from `dev` (see "Size of a PR"). Branch name: `feature/M4-03-register-api`; add `-2` for the second part.
 - Start a task only when everything under "Needs" is merged **and its design is approved**. Until then, take your next task that needs no design.
 - **"API part of T-…"** means: write the API half of that test now. The screen task finishes the test and owns it.
 - Stuck for more than an hour? Say so in the team chat.
 - Working with an AI tool? Start with the prompt in `AGENTS.md`.
 
 Always allowed besides the folders listed: tests next to your code, your own MSW handlers, and the shared types your endpoint needs.
+
+## Start here
+
+**Which task is next?** Take the first task in your row that isn't done, whose "Needs" are merged and whose design is approved. If it's blocked, take the next one and tell the person you're waiting for.
+
+| Member | Order |
+|---|---|
+| **M1** | S-06 → S-07 → M1-01 → M1-02 → M1-03 → M1-04 → M1-05 → M1-07 → M1-06 → M1-08 |
+| **M2** | M2-01 → M2-02 → M2-03 → M2-04 → M2-05 → M2-06 → M2-07 → M2-08 |
+| **M3** | M3-01 → M3-03 → M3-04 → M3-02 → M3-05 → M3-06 → M3-08 → M3-07 → M3-09 → M3-10 |
+| **M4** | M4-02 → M4-01 → M4-03 → M4-04 → M4-05 → M4-06 → M4-07 → M4-08 → M4-09 → M4-10 → M4-11 → M4-12 |
+| **M5** | M5-01 → M5-02 → M5-03 → M5-05 → M5-04 → M5-06 → M5-07 → M5-08 → M5-09 → M5-10 → M5-11 |
+
+- **M5-01 and M4-02 come first** in their rows because other members wait for them.
+- Nearly everything waits for **S-06** (API) or **S-07** (web).
+- M1-01 needs no code. M1 can do it at any time before M1-02.
+- Each task names its **feature** and what it **unblocks**. The feature map below shows how the tasks connect.
+
+### While the designs and Azure aren't approved
+
+Work on the backend first. S-07 and M5-01 go ahead too: they need neither a design nor Azure, and all web work builds on them.
+
+| Member | Tasks, in order |
+|---|---|
+| **M1** | S-06 → S-07 |
+| **M2** | M2-01 → M2-02 → M2-03 → M2-04 |
+| **M3** | M3-03 → M3-04 → M3-08 |
+| **M4** | M4-02 → M4-01 → M4-03 → M4-05 → M4-06 → M4-07 → M4-11 |
+| **M5** | M5-01 → M5-02 → M5-05 → M5-04 → M5-06 |
+
+- **Waiting for a design:** every task marked ◆ in "Plan by day". D-01 is the most urgent one.
+- **Waiting for Azure:** the Azure parts of M1-01 and M1-02.
+
+### Size of a PR
+
+A PR stays **under 400 changed lines**, not counting `package-lock.json` and generated SQL. Is a task bigger? Split it into several PRs that each work on their own, and name the part in the title: `feat(registrations): add registration (M4-03, part 1 of 2)`. Suggested splits:
+
+| Task | PRs |
+|---|---|
+| S-06 | Test setup · signup and login · access protection |
+| M2-01, M4-01 | Schemas · mock handlers |
+| M3-03 | Sending and fallback · worker and retries |
+| M3-04 | List and filters · details |
+| M4-03 | Basic registration · conflicts and parallel requests |
+| M5-03 | Dialogs · loading, empty and error states |
+| M5-09 | Organizer dashboard · participant dashboard |
+
+## Feature map
+
+Which tasks build a feature, in the order they can be done. A task can belong to several features.
+
+| Feature | Tasks | Members |
+|---|---|---|
+| **FR-01** Dashboard | M5-05, M5-09, M5-10 | M5 |
+| **FR-02** Event list and details | M3-01, M3-04, M3-05, M3-07, M3-06, M3-10 | M3 |
+| **FR-03** Event management | M2-01, M2-02, M2-03, M2-04, M2-05, M2-06, M2-07, M2-08 | M2 |
+| **FR-04** Registration | M4-01, M4-03, M4-04, M1-05, M4-08, M4-09, M4-12 | M1, M4 |
+| **FR-05** Registration management | M5-04, M4-06, M5-06, M5-07, M5-08, M5-10 | M4, M5 |
+| **FR-06** Login and roles | S-06, M1-03, M1-04, M3-02, M1-05, M1-07 | M1, M3 |
+| **FR-07** Approval | M4-01, M4-03, M2-05, M4-05, M4-11, M5-08, M5-10 | M2, M4, M5 |
+| **FR-08** Schedule conflicts | M4-02, M3-04, M4-03, M2-04, M4-05, M3-07, M4-11, M2-07, M4-12 | M2, M3, M4 |
+| **FR-09** Emails | M1-01, M3-03, M3-08, M3-09, M3-10 | M1, M3 |
+| **X-01 to X-03** My Registrations | M4-06, M4-07, M4-10, M4-12 | M4 |
+| **Foundation** Used by every feature | S-01, S-02, S-03, S-05, S-04, S-07, M5-01, M5-02, M5-03, M3-02 | M1, M3, M5 |
+| **Delivery** Deployment, documents, submission | M1-01, M1-02, M1-07, M1-06, M5-11, M1-08 | M1, M5 |
 
 ## Team
 
@@ -75,6 +140,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### S-01 Project structure and tooling
 
 - **Day:** 1 · **Needs:** nothing
+- **Feature:** Foundation
+- **Unblocks:** S-02, S-03, S-05
 - **Read:** SPEC §10.1, §13.1–13.3; `docs/dev-setup.md`; `docs/security.md` §2
 - **Folders:** root config files, `.github/`, `.husky/`, empty workspaces
 - **Not included:** App code
@@ -87,6 +154,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### S-02 CI
 
 - **Day:** 1 · **Needs:** S-01
+- **Feature:** Foundation
+- **Unblocks:** nothing
 - **Read:** SPEC §13.4; `docs/security.md` §1 "Secret scan", §2 "In CI"; database design §3.9
 - **Folders:** `.github/workflows/ci.yml`
 - **Not included:** Deployment (M1-02)
@@ -98,6 +167,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### S-03 Shared types and rules
 
 - **Day:** 1 · **Needs:** S-01
+- **Feature:** Foundation
+- **Unblocks:** S-04, S-07, M2-01, M4-01, M5-01
 - **Read:** SPEC §3.1–3.3, §3.7, §8.2, §8.4, §9; backend §1.2–1.3
 - **Folders:** `packages/shared/src/` except `schemas/event.ts`, `schemas/registration.ts`, `domain/csv.ts`, `email/`
 - **Not included:** Event and registration schemas (M2-01, M4-01)
@@ -107,7 +178,9 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 
 ### S-04 API skeleton
 
-- **Day:** 1 · **Needs:** S-03
+- **Day:** 1 · **Needs:** S-03, S-05
+- **Feature:** Foundation
+- **Unblocks:** S-06, M1-02, M3-03, M4-02
 - **Read:** SPEC §8.1–8.2, §10.4; backend §2.2–2.6, §2.8
 - **Folders:** `apps/api/src/` (`app.ts`, `server.ts`, `config/`, `lib/`, `errors/`, `middleware/`), empty module files, `apps/api/.env.example`
 - **Endpoints:** `GET /health`
@@ -121,6 +194,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### S-05 Database schema and migrations
 
 - **Day:** 1 · **Needs:** S-01
+- **Feature:** Foundation
+- **Unblocks:** S-04, S-06, M1-02, M3-03, M4-02, M5-02
 - **Read:** database design §3.1–3.4, §3.9
 - **Folders:** `apps/api/prisma/` except `seed.ts`, `apps/api/prisma.config.ts`, `apps/api/start.sh`, `db:*` scripts
 - **Not included:** Seed data (M5-02), changes to the database design
@@ -131,6 +206,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### S-06 Login API with tests: the example to copy
 
 - **Day:** 2 · **Needs:** S-04, S-05
+- **Feature:** FR-06 Login and roles
+- **Unblocks:** M1-03, M2-02, M3-03, M3-04, M4-02, M4-03, M5-02, M5-04, M5-05
 - **Read:** SPEC §9, §8.3 Auth, §3.10 Other; backend §2.9, §4
 - **Folders:** `apps/api/src/auth/`, `apps/api/src/modules/auth/`, `apps/api/src/modules/users/`, `apps/api/src/middleware/`, `apps/api/tests/`
 - **Endpoints:** `POST /auth/signup`, `POST /auth/login`, `GET /auth/me`, `POST /auth/logout`
@@ -145,6 +222,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### S-07 Empty web project
 
 - **Day:** 2 · **Needs:** S-03
+- **Feature:** Foundation
+- **Unblocks:** M1-02, M1-03, M3-01, M3-02, M4-04, M5-01, M5-03
 - **Read:** SPEC §5, §10.2–10.4
 - **Folders:** `apps/web/` (`app/`, `config/`, `main.tsx`, Vite config), `apps/web/src/shared/api/`
 - **Not included:** Styling, layout and navigation (M3-02), shared components (M5-03), session logic (M1-03)
@@ -158,6 +237,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M1-01 Azure, Brevo and Gmail accounts *(by hand, no AI)*
 
 - **Day:** 1 · **Needs:** nothing
+- **Feature:** Delivery · FR-09 Emails
+- **Unblocks:** M1-02
 - **Read:** SPEC §15, §17 Q8–Q9; backend §3.7; `docs/security.md` §1
 - **Folders:** none (no code)
 - **Not included:** Putting any of these values in the repo or in `.env`
@@ -169,6 +250,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M1-02 First deployment and hosting decision *(Azure part by hand)*
 
 - **Day:** 2 · **Needs:** M1-01, S-04, S-05, S-07
+- **Feature:** Delivery
+- **Unblocks:** M1-06
 - **Read:** SPEC §6, §15; backend §2.10, §5.2; `docs/security.md` §1
 - **Folders:** `.github/workflows/deploy.yml`, `staticwebapp.config.json`, API packaging
 - **Not included:** Demo data (M1-06)
@@ -181,6 +264,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M1-03 Session logic (web)
 
 - **Day:** 3 · **Needs:** S-06, S-07, M5-01
+- **Feature:** FR-06 Login and roles
+- **Unblocks:** M1-04, M1-05, M3-02
 - **Read:** SPEC FR-06, §9, §10.3; backend §4.4
 - **Folders:** `apps/web/src/features/auth/` except the pages, `apps/web/src/shared/api/`
 - **Tests:** T-AUTH-1, T-AUTH-2, T-AUTH-4
@@ -192,6 +277,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M1-04 Login and signup pages
 
 - **Day:** 3 · **Needs:** M1-03
+- **Feature:** FR-06 Login and roles
+- **Unblocks:** M1-07
 - **Needs design:** D-02 Login and signup
 - **Read:** SPEC FR-06, §3.10 Other
 - **Folders:** `apps/web/src/features/auth/LoginPage.tsx`, `apps/web/src/features/auth/SignupPage.tsx`
@@ -203,6 +290,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M1-05 User change and several tabs
 
 - **Day:** 4 · **Needs:** M1-03, M4-04
+- **Feature:** FR-06 Login and roles · FR-04 Registration
+- **Unblocks:** M1-07
 - **Read:** SPEC FR-04 "Draft privacy", FR-06 "Several tabs"; backend §4.4; ADR-009
 - **Folders:** `apps/web/src/features/auth/`; `apps/web/src/features/registrations/draftStorage.ts` together with M4
 - **Tests:** T-AUTH-8
@@ -212,6 +301,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M1-06 Final deployment with demo data *(by hand)*
 
 - **Day:** 6 · **Needs:** M1-02, M3-09, M5-02, M5-09
+- **Feature:** Delivery
+- **Unblocks:** M1-08
 - **Read:** SPEC §15; database design §3.9
 - **Folders:** App Service settings (no code)
 - **Not included:** Running the seed with an AI tool
@@ -222,6 +313,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M1-07 README, ADR check and FR-06 acceptance
 
 - **Day:** 6 · **Needs:** M1-04, M1-05
+- **Feature:** FR-06 Login and roles · Delivery
+- **Unblocks:** M1-08
 - **Read:** SPEC FR-06, §18; `docs/ADRs.md`
 - **Folders:** `README.md`, `docs/ADRs.md`, `docs/acceptance-checklist.md` (FR-06)
 - **Done when:**
@@ -232,6 +325,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M1-08 Submission
 
 - **Day:** 7 · **Needs:** M1-06, M1-07, M2-08, M3-10, M4-12, M5-10, M5-11
+- **Feature:** Delivery
+- **Unblocks:** nothing
 - **Read:** SPEC §18
 - **Folders:** release tag
 - **Not included:** New features
@@ -243,7 +338,10 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 
 ### M2-01 Event schemas and mock handlers
 
-- **Day:** 2 · **Needs:** S-03, M5-01
+- **Day:** 2 · **Needs:** S-03 (schemas), M5-01 (mock handlers)
+- **Feature:** FR-03 Event management
+- **Unblocks:** M2-02, M3-04
+- **Two PRs:** first the schemas, then the mock handlers. API tasks that need M2-01 only wait for the schemas.
 - **Read:** SPEC §3.10 Event, §8.3 Events
 - **Folders:** `packages/shared/src/schemas/event.ts`, MSW handlers for the event write endpoints
 - **Tests:** T-EVT-3
@@ -254,6 +352,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M2-02 Create and update events (API)
 
 - **Day:** 3 · **Needs:** S-06, M2-01
+- **Feature:** FR-03 Event management
+- **Unblocks:** M2-03, M2-04, M2-05
 - **Read:** SPEC §3.3, §3.8, §8.3; backend §2.6; database design §3.6
 - **Folders:** `apps/api/src/modules/events/` except `events.query.ts`, `apps/api/tests/events.test.ts`
 - **Endpoints:** `POST /events`, `PUT /events/:id`
@@ -266,6 +366,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M2-03 Cancel and delete events (API)
 
 - **Day:** 3 · **Needs:** M2-02
+- **Feature:** FR-03 Event management
+- **Unblocks:** M2-07, M3-09
 - **Read:** SPEC §3.6, §3.8; database design §3.6 W6–W7
 - **Folders:** `apps/api/src/modules/events/`
 - **Endpoints:** `POST /events/:id/cancel`, `DELETE /events/:id`
@@ -278,6 +380,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M2-04 Time-change preview (API)
 
 - **Day:** 4 · **Needs:** M2-02, M4-02
+- **Feature:** FR-03 Event management · FR-08 Schedule conflicts
+- **Unblocks:** M2-07, M3-09
 - **Read:** SPEC FR-03 "Time change", §3.8; ADR-014
 - **Folders:** `apps/api/src/modules/events/`
 - **Endpoints:** `POST /events/:id/conflict-preview`
@@ -289,6 +393,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M2-05 Event form: create
 
 - **Day:** 4 · **Needs:** M2-02, M5-03
+- **Feature:** FR-03 Event management · FR-07 Approval
+- **Unblocks:** M2-06
 - **Needs design:** D-05 My Events, event form, and the cancel, delete and time-change dialogs
 - **Read:** SPEC FR-03, §3.10; ADR-008
 - **Folders:** `apps/web/src/features/events/EventForm.tsx`, `apps/web/src/shared/components/FormTextField.tsx`
@@ -300,6 +406,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M2-06 My Events and edit
 
 - **Day:** 5 · **Needs:** M2-05, M3-04
+- **Feature:** FR-03 Event management
+- **Unblocks:** M2-07
 - **Needs design:** D-05 My Events, event form, and the cancel, delete and time-change dialogs
 - **Read:** SPEC FR-03, §3.8
 - **Folders:** `apps/web/src/features/events/MyEventsPage.tsx`, `apps/web/src/features/events/EventForm.tsx`
@@ -311,6 +419,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M2-07 Cancel, delete and time-change dialogs
 
 - **Day:** 5 · **Needs:** M2-03, M2-04, M2-06
+- **Feature:** FR-03 Event management · FR-08 Schedule conflicts
+- **Unblocks:** M2-08, M4-12, M5-11
 - **Needs design:** D-05 My Events, event form, and the cancel, delete and time-change dialogs
 - **Read:** SPEC FR-03
 - **Folders:** `apps/web/src/features/events/`
@@ -322,6 +432,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M2-08 FR-03 acceptance, responsive and accessibility pass
 
 - **Day:** 6 · **Needs:** M2-07
+- **Feature:** FR-03 Event management
+- **Unblocks:** M1-08
 - **Read:** SPEC FR-03, §10.3, §18 Per PR
 - **Folders:** own files; `docs/acceptance-checklist.md` (FR-03)
 - **Not included:** New features
@@ -334,6 +446,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-01 List hooks and mock handlers
 
 - **Day:** 2 · **Needs:** S-07, M5-01
+- **Feature:** FR-02 Event list and details
+- **Unblocks:** M3-05, M5-07
 - **Read:** SPEC FR-02, §8.3 Events, §10.2
 - **Folders:** `apps/web/src/shared/hooks/`, MSW handlers for `GET /events` and `GET /events/:id`
 - **Not included:** Anything visible
@@ -344,6 +458,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-02 Layout and navigation
 
 - **Day:** 3 · **Needs:** S-07, M1-03
+- **Feature:** Foundation · FR-06 Login and roles
+- **Unblocks:** M3-05, M5-07
 - **Needs design:** D-01 Layout, navigation and shared components (dialogs, loading, empty and error states)
 - **Read:** SPEC §5 common layout, FR-06 navigation, §10.2
 - **Folders:** `apps/web/src/app/` (layout), `SearchInput`, `Pagination`, `FilterBar`
@@ -354,6 +470,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-03 Email outbox and worker
 
 - **Day:** 2 · **Needs:** S-04, S-05, S-06
+- **Feature:** FR-09 Emails
+- **Unblocks:** M3-08
 - **Read:** SPEC §3.9; backend §3; database design §3.6; ADR-015, ADR-016
 - **Folders:** `apps/api/src/modules/notifications/`, `packages/shared/src/email/` (layout, time format, one template)
 - **Tests:** T-MAIL-2, T-MAIL-3, T-MAIL-4
@@ -365,6 +483,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-04 Event list and details (API)
 
 - **Day:** 3 · **Needs:** S-06, M2-01, M4-02
+- **Feature:** FR-02 Event list and details · FR-08 Schedule conflicts
+- **Unblocks:** M2-06, M3-06, M3-07
 - **Read:** SPEC FR-02, §3.3, §8.3; backend §2.6; database design §3.7
 - **Folders:** `apps/api/src/modules/events/events.query.ts`, `events.mapper.ts`, read parts of `events.repository.ts`
 - **Endpoints:** `GET /events`, `GET /events/:id`
@@ -377,6 +497,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-05 Event listing page
 
 - **Day:** 4 · **Needs:** M3-01, M3-02, M5-03
+- **Feature:** FR-02 Event list and details
+- **Unblocks:** M3-06
 - **Needs design:** D-03 Event list with filters
 - **Read:** SPEC FR-02, §10.3
 - **Folders:** `apps/web/src/features/events/EventListPage.tsx`, `StatusChip`
@@ -388,6 +510,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-06 Filters and empty state
 
 - **Day:** 4 · **Needs:** M3-04, M3-05
+- **Feature:** FR-02 Event list and details
+- **Unblocks:** M3-10
 - **Needs design:** D-03 Event list with filters
 - **Read:** SPEC FR-02
 - **Folders:** `apps/web/src/features/events/EventListPage.tsx`, `FilterBar`
@@ -398,6 +522,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-07 Event details with conflict banner
 
 - **Day:** 5 · **Needs:** M3-04, M5-03
+- **Feature:** FR-02 Event list and details · FR-08 Schedule conflicts
+- **Unblocks:** M3-10, M4-12, M5-11
 - **Needs design:** D-04 Event details with conflict banner
 - **Read:** SPEC FR-02, FR-08, §3.4
 - **Folders:** `apps/web/src/features/events/EventDetailsPage.tsx`, `apps/web/src/features/events/components/ConflictBanner.tsx`
@@ -409,6 +535,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-08 Remaining email templates
 
 - **Day:** 4 · **Needs:** M3-03
+- **Feature:** FR-09 Emails
+- **Unblocks:** M3-09
 - **Read:** SPEC §3.9, FR-09; backend §3.6
 - **Folders:** `packages/shared/src/email/templates/`
 - **Tests:** T-MAIL-5
@@ -420,6 +548,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-09 Email triggers everywhere
 
 - **Day:** 5 · **Needs:** M2-03, M2-04, M3-08, M4-03, M4-05, M4-06
+- **Feature:** FR-09 Emails
+- **Unblocks:** M1-06, M3-10
 - **Read:** SPEC §3.9; backend §3.2
 - **Folders:** `apps/api/src/modules/notifications/`; the call sites together with their owners
 - **Tests:** T-MAIL-1
@@ -431,6 +561,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M3-10 FR-02 and FR-09 acceptance, responsive and accessibility pass
 
 - **Day:** 6 · **Needs:** M3-06, M3-07, M3-09
+- **Feature:** FR-02 Event list and details · FR-09 Emails
+- **Unblocks:** M1-08
 - **Read:** SPEC FR-02, FR-09, §10.3, §18 Per PR
 - **Folders:** own files; `docs/acceptance-checklist.md` (FR-02, FR-09)
 - **Not included:** New features
@@ -442,7 +574,10 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 
 ### M4-01 Registration schemas and mock handlers
 
-- **Day:** 2 · **Needs:** S-03, M5-01
+- **Day:** 2 · **Needs:** S-03 (schemas), M5-01 (mock handlers)
+- **Feature:** FR-04 Registration · FR-07 Approval
+- **Unblocks:** M4-03, M4-04, M5-04
+- **Two PRs:** first the schemas, then the mock handlers. API tasks that need M4-01 only wait for the schemas.
 - **Read:** SPEC §3.10 Registration, §8.3 Registrations
 - **Folders:** `packages/shared/src/schemas/registration.ts`, MSW handlers for register, approve, reject, cancel and `/me/registrations`
 - **Tests:** T-REG-3
@@ -453,6 +588,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-02 Schedule conflict module
 
 - **Day:** 2 · **Needs:** S-04, S-05, S-06
+- **Feature:** FR-08 Schedule conflicts
+- **Unblocks:** M2-04, M3-04, M4-03
 - **Read:** SPEC §3.7; database design §3.7 (Q-CONF-1, Q-CONF-2); ADR-013
 - **Folders:** `apps/api/src/modules/schedule/`
 - **Not included:** Conflicts between organizers or rooms
@@ -463,6 +600,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-03 Register for an event (API)
 
 - **Day:** 3 · **Needs:** S-06, M4-01, M4-02
+- **Feature:** FR-04 Registration · FR-07 Approval · FR-08 Schedule conflicts
+- **Unblocks:** M3-09, M4-05, M4-06, M4-07, M4-09
 - **Read:** SPEC §3.3–3.4; backend §2.6; database design §3.6 W1; ADR-006, ADR-012, ADR-013
 - **Folders:** `apps/api/src/modules/registrations/registrations.service.ts` and its repository, `apps/api/tests/registrations.test.ts`, `conflicts.test.ts`
 - **Endpoints:** `POST /events/:id/registrations`
@@ -476,6 +615,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-04 Wizard logic and draft storage
 
 - **Day:** 3 · **Needs:** S-07, M4-01
+- **Feature:** FR-04 Registration
+- **Unblocks:** M1-05, M4-08
 - **Read:** SPEC FR-04, §3.10; ADR-008
 - **Folders:** `apps/web/src/features/registrations/draftStorage.ts`, wizard form hook
 - **Not included:** Anything visible (M4-08), clearing drafts on user change (M1-05)
@@ -486,6 +627,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-05 Approve and reject (API)
 
 - **Day:** 4 · **Needs:** M4-03
+- **Feature:** FR-07 Approval · FR-08 Schedule conflicts
+- **Unblocks:** M3-09, M4-11, M5-08
 - **Read:** SPEC §3.5; database design §3.6 W2–W3; ADR-011
 - **Folders:** `apps/api/src/modules/registrations/approvals.service.ts`, `apps/api/tests/approvals.test.ts`
 - **Endpoints:** `POST /registrations/:id/approve`, `POST /registrations/:id/reject`
@@ -498,6 +641,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-06 Cancel, withdraw and register again (API)
 
 - **Day:** 4 · **Needs:** M4-03
+- **Feature:** X-01 to X-03 My Registrations · FR-05 Registration management
+- **Unblocks:** M3-09, M4-10, M4-11, M5-08
 - **Read:** SPEC §3.6, X-02, X-03; database design §3.6 W4
 - **Folders:** `apps/api/src/modules/registrations/registrations.service.ts`
 - **Endpoints:** `POST /registrations/:id/cancel`
@@ -509,6 +654,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-07 My Registrations (API)
 
 - **Day:** 4 · **Needs:** M4-03
+- **Feature:** X-01 to X-03 My Registrations
+- **Unblocks:** M4-10
 - **Read:** SPEC X-01, §8.3 Registrations
 - **Folders:** `apps/api/src/modules/registrations/` (`listMine`)
 - **Endpoints:** `GET /me/registrations`
@@ -518,6 +665,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-08 Registration wizard: steps
 
 - **Day:** 4 · **Needs:** M4-04, M5-03
+- **Feature:** FR-04 Registration
+- **Unblocks:** M4-09
 - **Needs design:** D-06 Registration wizard (four steps, success screen)
 - **Read:** SPEC FR-04, §3.10
 - **Folders:** `apps/web/src/features/registrations/RegistrationWizard/`
@@ -528,6 +677,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-09 Registration wizard: submit
 
 - **Day:** 5 · **Needs:** M4-03, M4-08
+- **Feature:** FR-04 Registration
+- **Unblocks:** M4-12
 - **Needs design:** D-06 Registration wizard (four steps, success screen)
 - **Read:** SPEC FR-04
 - **Folders:** `apps/web/src/features/registrations/RegistrationWizard/`
@@ -539,6 +690,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-10 My Registrations page
 
 - **Day:** 5 · **Needs:** M4-06, M4-07, M5-03
+- **Feature:** X-01 to X-03 My Registrations
+- **Unblocks:** M4-12, M5-11
 - **Needs design:** D-07 My Registrations
 - **Read:** SPEC X-01 to X-03
 - **Folders:** `apps/web/src/features/registrations/MyRegistrationsPage.tsx`
@@ -549,6 +702,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-11 Concurrency tests
 
 - **Day:** 5 · **Needs:** M4-05, M4-06
+- **Feature:** FR-07 Approval · FR-08 Schedule conflicts
+- **Unblocks:** M4-12
 - **Read:** database design §3.6; backend §2.9
 - **Folders:** `apps/api/tests/concurrency.test.ts`
 - **Tests:** T-CONF-3, T-APR-6
@@ -558,6 +713,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M4-12 FR-04 and FR-08 acceptance, responsive and accessibility pass
 
 - **Day:** 6 · **Needs:** M2-07, M3-07, M4-09, M4-10, M4-11
+- **Feature:** FR-04 Registration · FR-08 Schedule conflicts · X-01 to X-03 My Registrations
+- **Unblocks:** M1-08
 - **Read:** SPEC FR-04, FR-08, X-01 to X-03, §18 Per PR
 - **Folders:** own files; `docs/acceptance-checklist.md` (FR-04, FR-08)
 - **Not included:** New features
@@ -570,6 +727,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-01 Mock API (MSW) and web test setup
 
 - **Day:** 2 · **Needs:** S-03, S-07
+- **Feature:** Foundation
+- **Unblocks:** M1-03, M2-01, M3-01, M4-01, M5-03
 - **Read:** SPEC §10.2, §12.1; backend §1.1
 - **Folders:** `apps/web/src/test/`
 - **Tests:** T-ERR-2
@@ -582,6 +741,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-02 Seed data
 
 - **Day:** 2 · **Needs:** S-05, S-06
+- **Feature:** Foundation
+- **Unblocks:** M1-06
 - **Read:** database design §3.9 "Seed design"; SPEC §9 Demo accounts
 - **Folders:** `apps/api/prisma/seed.ts`
 - **Not included:** Seeding Azure (M1-06)
@@ -592,6 +753,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-03 Shared components
 
 - **Day:** 3 · **Needs:** S-07, M5-01
+- **Feature:** Foundation
+- **Unblocks:** M2-05, M3-05, M3-07, M4-08, M4-10, M5-07, M5-09
 - **Needs design:** D-01 Layout, navigation and shared components (dialogs, loading, empty and error states)
 - **Read:** SPEC §10.2–10.3
 - **Folders:** `apps/web/src/shared/components/` (`ConfirmDialog`, `LoadingSkeleton`, `EmptyState`, `ErrorState`, `RegistrationStatusChip`, `StatCard`, `PageHeader`), `useNotify`, `useConfirm`
@@ -603,6 +766,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-04 Registrations of an event (API)
 
 - **Day:** 3 · **Needs:** S-06, M4-01
+- **Feature:** FR-05 Registration management
+- **Unblocks:** M5-06, M5-07
 - **Read:** SPEC FR-05, §8.3; database design §3.7 Q4
 - **Folders:** `apps/api/src/modules/registrations/` (`listForEvent`, repository query), its MSW handler
 - **Endpoints:** `GET /events/:id/registrations`
@@ -613,6 +778,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-05 Dashboard (API)
 
 - **Day:** 3 · **Needs:** S-06
+- **Feature:** FR-01 Dashboard
+- **Unblocks:** M5-09
 - **Read:** SPEC FR-01, §8.3 Dashboard; database design §3.8
 - **Folders:** `apps/api/src/modules/dashboard/`, its MSW handler
 - **Endpoints:** `GET /dashboard`
@@ -623,6 +790,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-06 CSV export (API)
 
 - **Day:** 4 · **Needs:** M5-04
+- **Feature:** FR-05 Registration management
+- **Unblocks:** M5-10
 - **Read:** SPEC FR-05 "Export CSV"
 - **Folders:** `apps/api/src/modules/registrations/registrations.csv.ts`, `packages/shared/src/domain/csv.ts`
 - **Endpoints:** `GET /events/:id/registrations/export`
@@ -635,6 +804,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-07 Registration management page
 
 - **Day:** 4 · **Needs:** M3-01, M3-02, M5-03, M5-04
+- **Feature:** FR-05 Registration management
+- **Unblocks:** M5-08
 - **Needs design:** D-08 Registration management and approval queue
 - **Read:** SPEC FR-05
 - **Folders:** `apps/web/src/features/registrations/ManageRegistrationsPage.tsx`
@@ -646,6 +817,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-08 Approval queue and organizer cancel
 
 - **Day:** 5 · **Needs:** M4-05, M4-06, M5-07
+- **Feature:** FR-05 Registration management · FR-07 Approval
+- **Unblocks:** M5-10, M5-11
 - **Needs design:** D-08 Registration management and approval queue
 - **Read:** SPEC FR-05, FR-07, §3.5–3.6
 - **Folders:** `apps/web/src/features/registrations/`, `apps/web/src/shared/components/ReasonDialog.tsx`
@@ -658,6 +831,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-09 Dashboards
 
 - **Day:** 5 · **Needs:** M5-03, M5-05
+- **Feature:** FR-01 Dashboard
+- **Unblocks:** M1-06, M5-10
 - **Needs design:** D-09 Organizer and participant dashboards
 - **Read:** SPEC FR-01
 - **Folders:** `apps/web/src/features/dashboard/`
@@ -670,6 +845,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-10 FR-01, FR-05 and FR-07 acceptance, responsive and accessibility pass
 
 - **Day:** 6 · **Needs:** M5-06, M5-08, M5-09
+- **Feature:** FR-01 Dashboard · FR-05 Registration management · FR-07 Approval
+- **Unblocks:** M1-08
 - **Read:** SPEC FR-01, FR-05, FR-07, §18 Per PR
 - **Folders:** own files; `docs/acceptance-checklist.md` (FR-01, FR-05, FR-07)
 - **Not included:** New features
@@ -680,6 +857,8 @@ M1 writes this alone, so there is one pattern to build on. Start before Day 1 if
 ### M5-11 User guide
 
 - **Day:** 6 · **Needs:** M2-07, M3-07, M4-10, M5-08
+- **Feature:** Delivery
+- **Unblocks:** M1-08
 - **Read:** SPEC §18
 - **Folders:** `docs/user-guide.md`
 - **Done when:**
