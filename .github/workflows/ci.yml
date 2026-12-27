@@ -42,6 +42,10 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Generate Prisma client
+        working-directory: apps/api
+        run: npx prisma generate
+
       - name: Secret scan
         env:
           GITLEAKS_VERSION: 8.30.1
