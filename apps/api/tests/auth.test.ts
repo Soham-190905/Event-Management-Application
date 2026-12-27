@@ -1,9 +1,19 @@
+import { Role } from '@event-portal/shared';
+import express from 'express';
+import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 import { createApp } from '../src/app';
 import { verifyPassword } from '../src/auth/passwords';
 import { verifyAccessToken } from '../src/auth/tokens';
-import { createParticipant, TEST_PASSWORD } from './helpers/factories';
+import { env } from '../src/config/env';
+import { errorHandler } from '../src/errors/errorHandler';
+import { authenticate } from '../src/middleware/authenticate';
+import { httpLogger } from '../src/middleware/httpLogger';
+import { requestId } from '../src/middleware/requestId';
+import { requireRole } from '../src/middleware/requireRole';
+import { as } from './helpers/auth';
+import { createOrganizer, createParticipant, TEST_PASSWORD } from './helpers/factories';
 import { db } from './setup/db';
 
 vi.mock('../src/auth/passwords', { spy: true }); // the real functions, but their calls are counted
@@ -146,5 +156,106 @@ describe('rate limit', () => {
     expect(blocked.status).toBe(429);
     expect(blocked.body.error.code).toBe('RATE_LIMITED');
     expect((await post('login', {})).status).toBe(400); // another client isn't affected
+  });
+});
+
+/** A participant's token, changed to say "organizer". The signature no longer fits. */
+function tamperedToken(subject: string): string {
+  const [header, , signature] = jwt
+    .sign({ role: 'PARTICIPANT' }, env.JWT_SECRET, { subject })
+    .split('.');
+  const payload = jwt.sign({ role: 'ORGANIZER' }, env.JWT_SECRET, { subject }).split('.')[1];
+  return [header, payload, signature].join('.');
+}
+
+const getMe = (token: string) =>
+  request(app).get('/api/v1/auth/me').set('Authorization', `Bearer ${token}`);
+
+describe('GET /auth/me', () => {
+  it('returns the full profile without the password hash', async () => {
+    const organizer = await createOrganizer({ phone: '+919876543210', organization: 'Demo Ltd' });
+    const res = await request(app).get('/api/v1/auth/me').set(as(organizer));
+    expect(res.status).toBe(200);
+    expect(res.body.data).toEqual({
+      id: organizer.id,
+      name: organizer.name,
+      email: organizer.email,
+      role: 'ORGANIZER',
+      phone: '+919876543210',
+      organization: 'Demo Ltd',
+      designation: null,
+      timeZone: 'Asia/Kolkata',
+    });
+  });
+});
+
+describe('POST /auth/logout', () => {
+  it('answers 204, but only with a valid token', async () => {
+    const participant = await createParticipant();
+    const res = await request(app).post('/api/v1/auth/logout').set(as(participant));
+    expect(res.status).toBe(204);
+    expect((await request(app).post('/api/v1/auth/logout')).status).toBe(401);
+  });
+});
+
+describe('access protection', () => {
+  // The real organizer endpoints come with later tasks, so this test brings its own.
+  const organizersOnly = express()
+    .use(requestId(), httpLogger)
+    .get('/', authenticate, requireRole(Role.ORGANIZER), (_req, res) => {
+      res.json({ data: 'ok' });
+    })
+    .use(errorHandler);
+
+  it('T-AUTH-3: lets organizers in, but no participants or visitors', async () => {
+    const organizer = await request(organizersOnly)
+      .get('/')
+      .set(as(await createOrganizer()));
+    expect(organizer.status).toBe(200);
+
+    const participant = await request(organizersOnly)
+      .get('/')
+      .set(as(await createParticipant()));
+    expect(participant.status).toBe(403);
+    expect(participant.body.error.code).toBe('FORBIDDEN');
+
+    const visitor = await request(organizersOnly).get('/');
+    expect(visitor.status).toBe(401);
+    expect(visitor.body.error.code).toBe('UNAUTHENTICATED');
+  });
+
+  it('takes the role from the database, not from the token', async () => {
+    const { id } = await createParticipant();
+    const res = await request(organizersOnly)
+      .get('/')
+      .set(as({ id, role: 'ORGANIZER' }));
+    expect(res.status).toBe(403);
+  });
+
+  it('answers an unknown path with 404 NOT_FOUND after the login check', async () => {
+    const res = await request(app)
+      .get('/api/v1/unknown')
+      .set(as(await createParticipant()));
+    expect(res.status).toBe(404);
+    expect(res.body.error.code).toBe('NOT_FOUND');
+  });
+
+  it.each<[string, (userId: string) => string]>([
+    ['tampered', tamperedToken],
+    ['expired', (subject) => jwt.sign({}, env.JWT_SECRET, { subject, expiresIn: -1 })],
+    ['wrong-algorithm', (subject) => jwt.sign({}, env.JWT_SECRET, { subject, algorithm: 'HS512' })],
+  ])('T-AUTH-6: refuses a token that is %s', async (_case, createToken) => {
+    const { id } = await createParticipant();
+    const res = await getMe(createToken(id));
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('UNAUTHENTICATED');
+  });
+
+  it("T-AUTH-6: refuses a deleted user's token", async () => {
+    const user = await createParticipant();
+    await db.user.delete({ where: { id: user.id } });
+    const res = await request(app).get('/api/v1/auth/me').set(as(user));
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('UNAUTHENTICATED');
   });
 });
