@@ -29,6 +29,7 @@
     "typecheck": "npm run typecheck --workspaces",
     "prepare": "husky",
     "test:shared": "npm run test -w packages/shared",
+    "test:web": "npm run test -w apps/web",
     "test:api": "npm run test -w apps/api",
     "build": "npm run build --workspaces --if-present"
   },
