@@ -1,4 +1,5 @@
-import type { AuthSessionDto, LoginInput, SignupInput } from '@event-portal/shared';
+import type { AuthSessionDto, LoginInput, SignupInput, UserDto } from '@event-portal/shared';
+import type { AuthUser } from '../../auth/currentUser';
 import { hashPassword, verifyPassword } from '../../auth/passwords';
 import { signAccessToken } from '../../auth/tokens';
 import { AppError } from '../../errors/AppError';
@@ -34,4 +35,11 @@ export async function login({ email, password, timeZone }: LoginInput): Promise<
   if (!user || !isPasswordCorrect) throw new AppError('INVALID_CREDENTIALS');
 
   return startSession(timeZone ? await usersRepo.updateTimeZone(prisma, user.id, timeZone) : user);
+}
+
+/** Loads the full profile, because the user on the request has no phone, organization or designation. */
+export async function me(user: AuthUser): Promise<UserDto> {
+  const profile = await usersRepo.findProfileById(prisma, user.id);
+  if (!profile) throw new AppError('UNAUTHENTICATED');
+  return toUserDto(profile);
 }
