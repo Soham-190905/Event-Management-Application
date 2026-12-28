@@ -86,7 +86,7 @@ The ones in SPEC §11 and backend §2.1, plus the parts they need. These version
 
 | Area | Versions |
 |---|---|
-| Language, lint | `typescript` **6.0.3** · `typescript-eslint` 8.76.0 · `eslint` **9.39.5** · `eslint-plugin-jsx-a11y` 6.10.2 · `prettier` 3.10.3 |
+| Language, lint | `typescript` **6.0.3** · `typescript-eslint` 8.76.0 · `eslint`, `@eslint/js` **9.39.5** · `eslint-plugin-jsx-a11y` 6.10.2 · `prettier` 3.10.3 |
 | Hooks | `husky` 9.1.7 · `lint-staged` 17.7.0 · `@commitlint/cli` and `config-conventional` 21.3.0 |
 | API | `express` 5.3.0 · `prisma`, `@prisma/client`, `@prisma/adapter-mssql` **7.10.1** · `zod` 4.6.7 · `jsonwebtoken` 9.0.3 · `bcryptjs` 3.0.3 · `nodemailer` 10.6.7 · `helmet` 9.0.0 · `cors` 2.8.6 · `express-rate-limit` 8.7.6 · `pino` 10.4.0 · `pino-http` 11.0.0 · `tsx` 4.23.16 · `tsup` 9.0.0 |
 | Web | `react`, `react-dom` 19.3.1 · `react-router` 8.5.5 · `vite` 8.4.4 · `@vitejs/plugin-react` 6.3.1 · `@mui/material` 9.6.0 · `@mui/x-charts`, `@mui/x-date-pickers` 9.20.0 · `@emotion/react` 11.14.0 · `@emotion/styled` 11.14.1 · `@tanstack/react-query` 5.108.8 · `react-hook-form` 7.93.0 · `@hookform/resolvers` 7.0.22 · `axios` 1.22.0 · `notistack` 3.0.2 · `dayjs` 1.11.23 |

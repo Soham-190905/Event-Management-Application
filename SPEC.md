@@ -781,7 +781,7 @@ No hard coverage % gate. The gate is "all tests above exist and pass".
 ### 13.4 CI pipeline (GitHub Actions)
 
 ```text
-npm ci → secret scan → npm audit → lint → typecheck → test:web → test:api (SQL Server 2025 service; email via in-memory transport) → build
+npm ci → secret scan → npm audit → lint → typecheck → test:shared → test:web → test:api (SQL Server 2025 service; email via in-memory transport) → build
 ```
 
 Rules for packages, the audit and pinned actions: `docs/security.md`.

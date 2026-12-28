@@ -43,13 +43,24 @@ Once M1's starting code is merged:
    ```
 
    For `JWT_SECRET`, generate your own value: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
-3. Install and fill the database (the seed comes with task M5-02):
+3. Install everything and create the database:
 
    ```powershell
    npm ci
    npm run db:migrate -w apps/api
+   ```
+
+   Then fill it with demo data. **Skip this until task M5-02 is merged**: before that, the command fails.
+
+   ```powershell
    npm run db:seed -w apps/api
    ```
+4. Start the API and the web app, each in its own terminal. `Ctrl+C` stops them.
+
+   | Command | Open | Expected |
+   |---|---|---|
+   | `npm run dev -w apps/api` | <http://localhost:4000/health> | `{"status":"ok","db":"up"}` |
+   | `npm run dev -w apps/web` | <http://localhost:5173> | The page "Dashboard". A blank page means that `apps/web/.env` is missing |
 
 **Email is off on work laptops** (`EMAIL_ENABLED=false`). Emails wait in the `email_outbox` table, where you can look at them, and the tests check them.
 
