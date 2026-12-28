@@ -5,6 +5,7 @@ import { env } from './config/env';
 import { errorHandler } from './errors/errorHandler';
 import { notFound } from './errors/notFound';
 import { prisma } from './lib/prisma';
+import { authenticate } from './middleware/authenticate';
 import { httpLogger } from './middleware/httpLogger';
 import { requestId } from './middleware/requestId';
 import { authRouter } from './modules/auth/auth.routes';
@@ -44,7 +45,7 @@ export function createApp() {
 
   const api = express.Router();
   api.use('/auth', authRouter);
-  // S-06 adds `authenticate` here: every route below needs a valid Bearer token.
+  api.use(authenticate); // every route below needs a valid Bearer token
   api.use('/events', eventsRouter);
   api.use('/registrations', registrationsRouter);
   api.use('/me', meRouter);
