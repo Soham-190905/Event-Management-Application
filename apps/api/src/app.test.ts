@@ -25,11 +25,20 @@ describe('GET /health', () => {
 });
 
 describe('createApp', () => {
-  it.each(['/unknown', '/api/v1/unknown'])('answers %s with 404 NOT_FOUND', async (path) => {
-    const res = await request(app).get(path);
+  it('answers an unknown path with 404 NOT_FOUND', async () => {
+    const res = await request(app).get('/unknown');
     expect(res.status).toBe(404);
     expect(res.body.error.code).toBe('NOT_FOUND');
   });
+
+  it.each(['events', 'registrations', 'me', 'dashboard', 'unknown', 'auth/me'])(
+    'T-AUTH-3: answers /api/v1/%s with 401 without a token',
+    async (path) => {
+      const res = await request(app).get(`/api/v1/${path}`);
+      expect(res.status).toBe(401);
+      expect(res.body.error.code).toBe('UNAUTHENTICATED');
+    },
+  );
 
   it('returns a safe request ID from the client', async () => {
     const res = await request(app).get('/unknown').set('X-Request-Id', 'abc-123');
